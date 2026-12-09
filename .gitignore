@@ -1,0 +1,16 @@
+# 数据（42MB，不入库，用 download_data.py 拉取）
+data/*.csv
+data/*.zip
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# 系统
+.DS_Store
+Thumbs.db
+__pycache__/
+*.log
