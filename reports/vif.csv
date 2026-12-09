@@ -1,0 +1,11 @@
+﻿变量,VIF,判定
+woe_lti,4.71,可接受
+woe_installment_to_inc,4.52,可接受
+woe_annual_inc,1.26,可接受
+woe_term,1.26,可接受
+woe_loan_amnt,1.2,可接受
+woe_revol_bal_to_inc,1.12,可接受
+woe_revol_util,1.08,可接受
+woe_purpose,1.01,可接受
+woe_inq_last_6mths,1.01,可接受
+woe_addr_state,1.0,可接受

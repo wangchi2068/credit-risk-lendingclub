@@ -46,16 +46,20 @@ def load_raw(path=None):
     return df
 
 
-def clean(df):
+def clean(df, keep_policy=False):
+    """keep_policy=True 时保留 LendingClub 自己拒绝、由外部渠道撮合的贷款，用于拒绝推断。"""
     df = df.copy()
     n0 = len(df)
 
     # ---- 打标
     ls = df["loan_status"].astype(str).str.strip()
-    keep = ls.isin(["Fully Paid", "Charged Off"])
-    df, ls = df.loc[keep].copy(), ls.loc[keep]
+    policy = ls.str.startswith("Does not meet the credit policy")
+    base = ls.isin(["Fully Paid", "Charged Off"])
+    keep = (base | policy) if keep_policy else base
+    df, ls, policy = df.loc[keep].copy(), ls.loc[keep], policy.loc[keep]
     drop_cur = n0 - len(df)
-    df["bad"] = (ls == "Charged Off").astype(int)
+    df["bad"] = ls.str.endswith("Charged Off").astype(int)
+    df["policy_reject"] = policy.astype(int).values
 
     # ---- 时间
     df["issue_dt"] = pd.to_datetime(df["issue_d"], format="%b-%Y", errors="coerce")
@@ -95,6 +99,8 @@ def clean(df):
 
     meta = {"n_raw": n0, "n_unmatured_or_other": int(drop_cur), "n_labeled": len(df),
             "bad_rate": round(float(df["bad"].mean()), 4)}
+    if keep_policy:
+        meta["n_policy_reject"] = int(df["policy_reject"].sum())
     return df, meta
 
 

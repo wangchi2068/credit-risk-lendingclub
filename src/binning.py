@@ -179,6 +179,20 @@ class Binner:
             out[f"woe_{c}"] = b.map(mp).fillna(default).astype(float)
         return out
 
+    def labels(self, df):
+        """返回每个入模变量的分箱标签（用于把评分翻译成拒绝原因）。"""
+        out = pd.DataFrame(index=df.index)
+        for c in self.selected_:
+            kind = self.spec[c][0]
+            if kind == "num":
+                v = self._bucket_num(df[c], self.spec[c][1])
+                v.index = df.index
+            else:
+                series = df[c].astype(str)
+                v = series.where(series.isin(self.spec[c][1]), "OTHER")
+            out[c] = v
+        return out
+
     def iv_summary(self):
         t = self.table_[self.table_["bin"] == "__IV__"].copy()
         t = t[["var", "iv_contrib", "type"]].sort_values("iv_contrib", ascending=False)

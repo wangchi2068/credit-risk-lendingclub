@@ -14,3 +14,7 @@ venv/
 Thumbs.db
 __pycache__/
 *.log
+reports/shot*.png
+reports/pg-*.png
+reports/report.pdf
+.pytest_cache/
