@@ -112,13 +112,13 @@ credit-risk-lendingclub/
 │   ├── reason_codes.py       # 拒绝原因码
 │   ├── monitor.py            # 月度监控报表
 │   ├── vintage.py            # 放款批次（Vintage）分析
-│   ├── plots.py              # 15 张图
+│   ├── plots.py              # 14 张图
 │   ├── make_report.py        # 生成自包含 HTML 报告
 │   ├── main.py               # 端到端流水线
 │   └── download_data.py      # 数据下载
 ├── tests/                    # pytest 单元测试
-├── figures/                  # 15 张图
-├── reports/                  # 17 张结果表 + metrics.json + HTML 报告
+├── figures/                  # 14 张图
+├── reports/                  # 20+ 张结果表 + metrics.json + HTML 报告
 └── requirements.txt
 ```
 

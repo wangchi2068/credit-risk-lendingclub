@@ -18,3 +18,4 @@ reports/shot*.png
 reports/pg-*.png
 reports/report.pdf
 .pytest_cache/
+.github/
