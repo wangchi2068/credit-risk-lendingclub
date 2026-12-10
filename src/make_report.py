@@ -7,7 +7,10 @@ import pandas as pd
 
 import config as C
 
-M = json.loads((C.REP_DIR / "metrics.json").read_text(encoding="utf-8"))
+_m = C.REP_DIR / "metrics.json"
+if not _m.exists():
+    _m = C.REP_DIR / "core.json"
+M = json.loads(_m.read_text(encoding="utf-8"))
 
 
 def rd(name):

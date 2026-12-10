@@ -11,7 +11,7 @@ import pandas as pd
 
 import config as C
 import core
-import strategy
+from advanced import strategy
 
 
 def lgd_funding_grid(d, scales=(1.0, 1.3)):

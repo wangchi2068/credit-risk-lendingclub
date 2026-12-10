@@ -5,7 +5,7 @@ import pytest
 
 import config as C
 from core import _paths, econ
-from model import Scorecard
+from scorecard import Scorecard
 
 
 def test_scorecard_pdo_property():

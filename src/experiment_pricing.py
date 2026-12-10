@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import data as D
 import metrics as M
 from binning import Binner
-from model import fit_lr
+from scorecard import fit_lr
 
 df, _ = D.clean(D.load_raw())
 tr, va, te = D.split(df)

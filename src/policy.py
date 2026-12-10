@@ -1,7 +1,12 @@
 # -*- coding: utf-8 -*-
-"""准入规则层：硬拒绝规则 + 拦截效果测算。"""
+"""策略规则：硬拒绝规则 + 风险偏好菜单（阈值决策）。
+
+规则解决"能不能放"，菜单解决"放到多严"——两者都是业务口径，不是模型口径。
+"""
 import numpy as np
 import pandas as pd
+
+from economics import econ
 
 # (规则名, 业务口径, 判定函数) —— 阈值取自训练期（2007–2010）单变量分档，未使用测试集
 RULES = [
@@ -60,3 +65,41 @@ def evaluate_rules(df, hits):
             "误杀好客户占比": round(float((~y[m].astype(bool)).sum() / max(good_all, 1)), 4),
         })
     return out, pd.DataFrame(per)
+
+
+def risk_menu(d, targets=(0.09, 0.11, 0.13, 0.15), min_pass=0.25):
+    """不是给一个"最优阈值"，而是给管理层一张"目标坏账率 → 代价"的菜单。
+
+    真实策略会上一句话永远是"坏账率要压到多少"，而不是"收益最大化"。
+    """
+    rows = []
+    for t in targets:
+        cuts = np.percentile(d["score"], np.arange(1, 80, 0.5))
+        pick = None
+        for c in np.unique(np.round(cuts, 2)):
+            m = d["score"] >= c
+            if m.mean() < min_pass:
+                continue
+            if float(d.loc[m, "bad"].mean()) <= t:
+                pick = c
+                break
+        if pick is None:
+            continue
+        m = d["score"] >= pick
+        e = econ(d[m])
+        rows.append(dict(
+            目标坏账率=t,
+            分数线=round(float(pick), 1),
+            通过率=round(float(m.mean()), 4),
+            实际坏账率=e["坏账率"],
+            放款金额万元=e["放款金额万元"],
+            每笔净收益元=e["每笔净收益元"],
+            总净收益万元=e["总净收益万元"],
+            放款收益率=e["放款收益率"],
+        ))
+    base = econ(d)
+    rows.append(dict(目标坏账率=base["坏账率"], 分数线=float("-inf"), 通过率=1.0,
+                     实际坏账率=base["坏账率"], 放款金额万元=base["放款金额万元"],
+                     每笔净收益元=base["每笔净收益元"], 总净收益万元=base["总净收益万元"],
+                     放款收益率=base["放款收益率"]))
+    return pd.DataFrame(rows).sort_values("目标坏账率").reset_index(drop=True)

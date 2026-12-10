@@ -2,7 +2,7 @@
 import numpy as np
 import pandas as pd
 
-from rules import apply_rules, evaluate_rules
+from policy import apply_rules, evaluate_rules
 
 
 def _frame():
